@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>멤버십 플랜 · LunaLobby</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <style>
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+            align-items: center;
+        }
+        .price-card {
+            padding: 3rem 2rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .price-card.featured {
+            border: 2px solid var(--primary);
+            box-shadow: 0 0 30px var(--primary-glow);
+            transform: scale(1.05);
+            background: linear-gradient(180deg, rgba(99, 102, 241, 0.1), transparent);
+        }
+        .price-amount { font-size: 3rem; font-weight: 900; }
+        .price-unit { font-size: 1rem; color: var(--muted); }
+        .feature-list { list-style: none; display: grid; gap: 0.8rem; text-align: left; margin: 1.5rem 0; }
+        .feature-list li::before { content: '✓'; color: var(--success); margin-right: 0.75rem; font-weight: 900; }
+        @media (max-width: 1024px) {
+            .pricing-grid { grid-template-columns: 1fr; }
+            .price-card.featured { transform: scale(1); }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="shell">
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <a class="brand" href="index.html">LunaLobby</a>
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <a href="index.html" class="muted" style="text-decoration: none; font-size: 0.9rem; font-weight: 600;">캐릭터 탐색</a>
+                    <a href="mypage.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">마이페이지</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="page shell">
+        <section class="hero" style="padding: 5rem 0;">
+            <div class="badge" style="margin-bottom: 1rem;">Premium Membership</div>
+            <h1>당신의 세계를 <span style="color: var(--accent);">더욱 풍성하게</span></h1>
+            <p class="muted">LunaLobby의 프리미엄 기능을 통해 제한 없는 상상의 나래를 펼쳐보세요.</p>
+        </section>
+
+        <div class="pricing-grid">
+            <!-- 베이직 -->
+            <div class="panel price-card">
+                <h3>Starter</h3>
+                <div class="price-amount">Free</div>
+                <ul class="feature-list">
+                    <li>총 3명의 캐릭터 생성</li>
+                    <li>기본 AI 모델 사용</li>
+                    <li>로어북 항목 50개 제한</li>
+                    <li>이미지 갤러리 미지원</li>
+                </ul>
+                <button class="btn ghost">현재 이용 중</button>
+            </div>
+
+            <!-- 프로 (인기) -->
+            <div class="panel price-card featured">
+                <div class="badge" style="background: var(--primary); color: #fff; width: fit-content; margin: 0 auto;">Most Popular</div>
+                <h3>Pro Creator</h3>
+                <div class="price-amount">₩12,900<span class="price-unit"> /월</span></div>
+                <ul class="feature-list">
+                    <li>무제한 캐릭터 생성</li>
+                    <li>GPT-4o / Claude 전용 모델</li>
+                    <li>로어북 1,000개 완벽 지원</li>
+                    <li>150장 내부 이미지 시스템</li>
+                </ul>
+                <button class="btn btn-primary">구독 시작하기</button>
+            </div>
+
+            <!-- 최고 요금제 -->
+            <div class="panel price-card">
+                <h3>Mastermind</h3>
+                <div class="price-amount">₩29,900<span class="price-unit"> /월</span></div>
+                <ul class="feature-list">
+                    <li>Pro의 모든 기능 포함</li>
+                    <li>최우선 응답 속도 보장</li>
+                    <li>커스텀 엔진 파인튜닝 지원</li>
+                    <li>전용 1:1 기술 서포트</li>
+                </ul>
+                <button class="btn ghost">상담 문의하기</button>
+            </div>
+        </div>
+
+        <div style="margin-top: 5rem; text-align: center;" class="muted">
+            <p>언제든지 멤버십을 해지하거나 변경할 수 있습니다. 7일 이내 환불 보장.</p>
+        </div>
+    </main>
+
+    <!-- Payment Modal -->
+    <div id="cardModal" class="modal-overlay" style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(10px); display: none; justify-content: center; align-items: center; z-index: 1000;">
+        <div class="modal-content" style="background: var(--bg-soft); border: 1px solid var(--panel-border); border-radius: 24px; padding: 2.5rem; width: 90%; max-width: 500px; position: relative; box-shadow: 0 20px 50px rgba(0,0,0,0.5);">
+            <h2 style="margin-bottom: 1.5rem;" id="modalTitle">구독 결제</h2>
+            
+            <div id="selectedPlanInfo" style="background: rgba(99, 102, 241, 0.1); padding: 1rem; border-radius: 12px; margin-bottom: 1.5rem; border: 1px solid var(--primary);">
+                <div style="font-size: 0.8rem; color: var(--primary); font-weight: 700; margin-bottom: 0.25rem;">선택한 플랜</div>
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                    <span id="displayPlanName" style="font-weight: 800; font-size: 1.2rem;">Pro Creator</span>
+                    <span id="displayPlanPrice" style="font-weight: 800; color: var(--accent);">₩12,900/월</span>
+                </div>
+            </div>
+
+            <!-- Card Preview (Simplified for space) -->
+            <div style="display: grid; gap: 1rem;">
+                <div>
+                    <label class="info-label" style="display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 0.5rem;">카드 번호</label>
+                    <input type="text" id="cardInputNumber" class="field" placeholder="0000 0000 0000 0000" maxlength="19">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div>
+                        <label class="info-label" style="display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 0.5rem;">유효 기간</label>
+                        <input type="text" id="cardInputExpiry" class="field" placeholder="MM/YY" maxlength="5">
+                    </div>
+                    <div>
+                        <label class="info-label" style="display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 0.5rem;">CVC (3자리)</label>
+                        <input type="password" id="cardInputCVC" class="field" placeholder="***" maxlength="3">
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div>
+                        <label class="info-label" style="display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 0.5rem;">비밀번호 앞 2자리</label>
+                        <input type="password" id="cardInputPin" class="field" placeholder="**" maxlength="2">
+                    </div>
+                    <div>
+                        <label class="info-label" style="display: block; font-size: 0.75rem; color: var(--muted); margin-bottom: 0.5rem;">생년월일 (6자리)</label>
+                        <input type="text" id="cardInputBirth" class="field" placeholder="YYMMDD" maxlength="6">
+                    </div>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button class="btn ghost" style="flex: 1;" onclick="document.getElementById('cardModal').style.display = 'none'">취소</button>
+                <button class="btn btn-primary" style="flex: 1;" id="confirmPayment">결제 및 구독 시작</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer shell">© <span id="year"></span> LunaLobby. Premium Experience.</footer>
+    <script src="assets/site.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const cardModal = document.getElementById('cardModal');
+            const confirmBtn = document.getElementById('confirmPayment');
+            let selectedPlan = 'Pro';
+
+            // Check current plan
+            const currentPlan = localStorage.getItem('luna_plan') || 'Free';
+            if (currentPlan !== 'Free') {
+                // Update buttons to show "Redirect to management" or something
+                document.querySelectorAll('.pricing-grid .btn').forEach(btn => {
+                    if (btn.textContent.includes('현재')) return;
+                    btn.textContent = '이미 구독 중 (관리하기)';
+                    btn.onclick = () => window.location.href = 'subscription.html';
+                });
+            }
+
+            // Plan buttons
+            document.querySelectorAll('.price-card').forEach(card => {
+                const btn = card.querySelector('.btn');
+                const planName = card.querySelector('h3').textContent;
+                const planPrice = card.querySelector('.price-amount').textContent;
+
+                if (planName === 'Starter' && currentPlan === 'Free') {
+                     btn.disabled = true;
+                     return;
+                }
+
+                btn.addEventListener('click', (e) => {
+                    if (currentPlan !== 'Free') {
+                        window.location.href = 'subscription.html';
+                        return;
+                    }
+                    if (planName === 'Starter') return;
+                    
+                    selectedPlan = planName.split(' ')[0]; // Pro or Mastermind
+                    document.getElementById('displayPlanName').textContent = planName;
+                    document.getElementById('displayPlanPrice').textContent = planPrice;
+                    cardModal.style.display = 'flex';
+                });
+            });
+
+            // Card formatting logic
+            const cardNum = document.getElementById('cardInputNumber');
+            const cardExp = document.getElementById('cardInputExpiry');
+
+            cardNum.addEventListener('input', (e) => {
+                let val = e.target.value.replace(/\s+/g, '').replace(/[^0-9]/gi, '');
+                let formatted = val.match(/.{1,4}/g)?.join(' ') || '';
+                e.target.value = formatted;
+            });
+
+            cardExp.addEventListener('input', (e) => {
+                let val = e.target.value.replace(/\//g, '').replace(/[^0-9]/gi, '');
+                if (val.length > 2) val = val.substring(0, 2) + '/' + val.substring(2);
+                e.target.value = val;
+            });
+
+            confirmBtn.addEventListener('click', () => {
+                if (cardNum.value.length < 16) {
+                    alert('카드 번호를 정확히 입력해주세요.');
+                    return;
+                }
+                const cvc = document.getElementById('cardInputCVC').value;
+                if (document.getElementById('cardInputPin').value.length < 2 || 
+                    document.getElementById('cardInputBirth').value.length < 6 ||
+                    cvc.length < 3) {
+                    alert('보안 정보를 모두 정확히 입력해주세요 (CVC, 비밀번호, 생년월일).');
+                    return;
+                }
+
+                // Save data
+                localStorage.setItem('luna_plan', selectedPlan);
+                localStorage.setItem('luna_card', JSON.stringify({
+                    number: cardNum.value,
+                    name: 'Luna User', // Default for this demo
+                    expiry: cardExp.value,
+                    cvc: cvc
+                }));
+
+                // Record payment history
+                const payments = JSON.parse(localStorage.getItem('luna_payments') || '[]');
+                const planPrice = document.getElementById('displayPlanPrice').textContent.split('/')[0];
+                payments.unshift({
+                    date: new Date().toISOString().split('T')[0].replace(/-/g, '.'),
+                    item: `LunaLobby ${selectedPlan} (1개월)`,
+                    amount: planPrice,
+                    status: '결제 완료'
+                });
+                localStorage.setItem('luna_payments', JSON.stringify(payments));
+
+                alert(`${selectedPlan} 구독이 시작되었습니다! 환영합니다.`);
+                window.location.href = 'subscription.html';
+            });
+
+            window.onclick = (e) => {
+                if (e.target === cardModal) cardModal.style.display = 'none';
+            };
+        });
+    </script>
+</body>
+
+</html>

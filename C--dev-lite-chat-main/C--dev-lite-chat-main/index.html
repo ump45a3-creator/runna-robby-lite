@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LunaLobby Lite · AI 캐릭터 채팅의 미래</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Inter:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/site.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="shell">
+            <div class="topbar-content" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <a class="brand" href="index.html">LunaLobby <span style="color: var(--primary); margin-left: 4px;">Lite</span></a>
+                <nav class="menu">
+                    <a href="index.html" class="active">홈</a>
+                    <a href="notice.html">공지사항</a>
+                    <a href="ranking.html">랭킹</a>
+                    <a href="mypage.html">마이페이지</a>
+                    <a href="payment.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem; background: var(--gold); border: none; margin-left: 1rem;">Pro 플랜</a>
+                    <a href="login.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem; margin-left: 0.5rem;">로그인</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="shell" style="padding-bottom: 8rem;">
+        <!-- 메인 포털 섹션 -->
+        <section class="portal-container">
+            <div class="badge floating" style="margin-bottom: 1.5rem;">The Next Gen AI Platform</div>
+            <h1 class="hero-title">Welcome to <span class="accent-text">LunaLobby Lite</span></h1>
+            <p class="muted mt-1">상상 그 이상의 대화, 당신만의 특별한 세계가 여기서 시작됩니다.</p>
+
+            <div class="nav-button-group" style="margin-top: 2rem; justify-content: center;">
+                <a href="#explore" class="btn btn-primary btn-large">캐릭터 탐색</a>
+                <a href="notice.html" class="btn btn-ghost btn-large">새로운 소식</a>
+                <a href="ranking.html" class="btn btn-ghost btn-large">명예의 전당</a>
+                <a href="create.html" class="btn btn-ghost btn-large">캐릭터 제작</a>
+            </div>
+        </section>
+
+        <!-- 통합 캐릭터 탐색 섹션 -->
+        <section id="explore">
+            <div class="section-header">
+                <div>
+                    <div class="badge" style="background: var(--primary); color: #fff; margin-bottom: 0.5rem;">EXPLORE</div>
+                    <h2>캐릭터 탐색</h2>
+                    <p class="muted">다양한 세계관의 캐릭터들과 지금 바로 대화를 시작하세요.</p>
+                </div>
+            </div>
+
+            <div class="filter-bar" style="display: flex; gap: 1rem; margin-bottom: 2rem; align-items: center;">
+                <input type="text" id="searchInput" class="field" placeholder="캐릭터명 또는 태그 검색..." style="flex: 1;">
+                <select id="genreFilter" class="field" style="width: 200px;">
+                    <option value="all">전체 장르</option>
+                    <option value="fantasy">판타지</option>
+                    <option value="cyberpunk">SF/사이버펑크</option>
+                    <option value="modern">현대물</option>
+                </select>
+            </div>
+
+            <div id="characterList" class="character-grid">
+                <!-- assets/lobby.js에서 동적으로 렌더링됩니다 -->
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="footer shell" style="padding-top: 4rem; border-top: 1px solid var(--panel-border);">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+            <p>© <span id="year"></span> LunaLobby Lite. All Rights Reserved.</p>
+            <div style="display: flex; gap: 1.5rem;">
+                <a href="#" class="muted" style="text-decoration: none; font-size: 0.9rem;">이용약관</a>
+                <a href="#" class="muted" style="text-decoration: none; font-size: 0.9rem;">개인정보처리방침</a>
+            </div>
+        </div>
+    </footer>
+    <script src="assets/site.js" defer></script>
+    <script src="assets/lobby.js" charset="UTF-8" defer></script>
+</body>
+
+</html>

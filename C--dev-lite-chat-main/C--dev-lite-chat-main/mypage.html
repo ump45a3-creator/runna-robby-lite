@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>마이페이지 · LunaLobby</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Inter:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <style>
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            padding: 3rem 0;
+            border-bottom: 1px solid var(--panel-border);
+            margin-bottom: 3rem;
+        }
+
+        .profile-avatar {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border: 4px solid var(--bg);
+            box-shadow: 0 0 20px var(--primary-glow);
+        }
+
+        .user-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 1.5rem;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-val {
+            font-size: 1.5rem;
+            font-weight: 800;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="shell">
+            <div class="topbar-content" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <a class="brand" href="index.html">LunaLobby <span style="color: var(--primary); margin-left: 4px;">Lite</span></a>
+                <nav class="menu">
+                    <a href="index.html">홈</a>
+                    <a href="notice.html">공지사항</a>
+                    <a href="ranking.html">랭킹</a>
+                    <a href="mypage.html" class="active">마이페이지</a>
+                    <a href="payment.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem; background: var(--gold); border: none; margin-left: 1rem;">Pro 플랜</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="page shell">
+        <!-- 로그아웃 상태 화면 -->
+        <section id="loggedOutView" class="hero" style="display: none; padding: 8rem 0; text-align: center;">
+            <div class="badge" style="margin-bottom: 2rem;">Access Required</div>
+            <h1 style="font-size: 3.5rem; margin-bottom: 1.5rem;">로그인이 필요합니다</h1>
+            <p class="muted" style="font-size: 1.2rem; margin-bottom: 3rem;">마이페이지를 확인하려면 먼저 로비에 입장해 주세요.</p>
+            <a href="login.html" class="btn btn-primary btn-large">로그인 하러 가기</a>
+        </section>
+
+        <!-- 로그인 상태 화면 (기존 내용) -->
+        <div id="loggedInView" style="display: none;">
+            <section class="hero" style="padding: 2rem 0 1rem; text-align: center;">
+            <div class="nav-button-group" style="justify-content: center;">
+                <a href="index.html" class="btn btn-ghost">홈</a>
+                <a href="notice.html" class="btn btn-ghost">공지사항</a>
+                <a href="ranking.html" class="btn btn-ghost">랭킹</a>
+                <a href="mypage.html" class="btn btn-primary">마이페이지</a>
+            </div>
+        </section>
+        <section class="profile-header">
+            <div class="profile-avatar"></div>
+            <div style="flex: 1;">
+                <div style="display: flex; align-items: center; gap: 1rem; margin-bottom: 0.5rem;">
+                    <h1 style="font-size: 2.5rem;">LunaMaster</h1>
+                    <a href="self-intro.html" class="btn-sm btn-edit" style="text-decoration: none;">프로필 수정</a>
+                    <span class="badge" style="background: var(--primary); color: #fff; border: none;">PREMIUM</span>
+                </div>
+                <p class="muted">"새로운 세계를 창조하는 마스터 크리에이터입니다."</p>
+                <div class="user-stats">
+                    <div class="stat-item"><span class="stat-val">12</span><span class="stat-label">보유 캐릭터</span></div>
+                    <div class="stat-item"><span class="stat-val">48.2k</span><span class="stat-label">누적 메시지</span>
+                    </div>
+                    <div class="stat-item"><span class="stat-val">TOP 10</span><span class="stat-label">랭킹 순위</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="character-grid" style="grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));">
+            <!-- 최근 활동 내역 -->
+            <section class="panel">
+                <h3 style="margin-bottom: 1.5rem;">최근 대화 캐릭터</h3>
+                <div style="display: grid; gap: 1rem;">
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 12px;">
+                        <span style="font-weight: 700;">루나 위치</span>
+                        <span class="muted" style="font-size: 0.85rem;">12분 전</span>
+                    </div>
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.2); padding: 1rem; border-radius: 12px;">
+                        <span style="font-weight: 700;">노바</span>
+                        <span class="muted" style="font-size: 0.85rem;">2시간 전</span>
+                    </div>
+                </div>
+                <button class="sidebar-btn" style="width: 100%; margin-top: 1.5rem; text-align: center;">전체 활동
+                    보기</button>
+            </section>
+
+            <!-- 계정 설정 및 결제 -->
+            <section class="panel">
+                <h3 style="margin-bottom: 1.5rem;">내 계정 및 구독</h3>
+                <div style="display: grid; gap: 1.2rem;">
+                    <div style="display: flex; justify-content: space-between;">
+                        <span class="muted">연결된 이메일</span>
+                        <span>master@lunalobby.com</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span class="muted">다음 결제일</span>
+                        <span>2024.05.22</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span class="muted">누적 접속일</span>
+                        <span>124일</span>
+                    </div>
+                </div>
+                <div style="display: flex; gap: 0.75rem; margin-top: 2rem;">
+                    <a href="subscription.html" class="btn btn-primary" style="flex: 1;">구독 관리</a>
+                    <button class="btn ghost" id="logoutBtn" style="flex: 1;">로그아웃</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="footer shell">© <span id="year"></span> LunaLobby. Personal Dashboard.</footer>
+    <script src="assets/site.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const isLoggedIn = localStorage.getItem('isLoggedIn') === 'true';
+            const loggedInView = document.getElementById('loggedInView');
+            const loggedOutView = document.getElementById('loggedOutView');
+            const logoutBtn = document.getElementById('logoutBtn');
+
+            // 1. 로그인 상태에 따른 뷰 전환
+            if (isLoggedIn) {
+                loggedInView.style.display = 'block';
+                loggedOutView.style.display = 'none';
+                
+                // 데이터 로드
+                const userNameDisplay = document.querySelector('h1');
+                const userBioDisplay = document.querySelector('.profile-header p.muted');
+                const savedData = JSON.parse(localStorage.getItem('userProfile') || '{}');
+                if (savedData.name) userNameDisplay.textContent = savedData.name;
+                if (savedData.bio) userBioDisplay.textContent = `"${savedData.bio}"`;
+            } else {
+                loggedInView.style.display = 'none';
+                loggedOutView.style.display = 'block';
+            }
+
+            // 2. 로그아웃 기능
+            if (logoutBtn) {
+                logoutBtn.addEventListener('click', () => {
+                    if (confirm('로그아웃 하시겠습니까?')) {
+                        localStorage.removeItem('isLoggedIn');
+                        window.location.reload();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>

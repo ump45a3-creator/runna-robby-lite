@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>자기소개 · LunaLobby</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Inter:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <style>
+        .intro-hero {
+            padding: 8rem 0;
+            text-align: center;
+            background: radial-gradient(circle at 50% 50%, rgba(99, 102, 241, 0.1), transparent);
+        }
+
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+            margin-top: 4rem;
+        }
+
+        @media (max-width: 768px) {
+            .intro-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="shell">
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <a class="brand" href="index.html">LunaLobby</a>
+                <a href="index.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">홈으로 이동</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="page shell">
+        <section class="intro-hero" style="padding: 4rem 0 2rem;">
+            <div class="badge" style="margin-bottom: 1rem;">Profile Settings</div>
+            <h1 style="font-size: 3rem; margin-bottom: 1rem;">프로필 수정</h1>
+            <p class="muted">자신을 표현하는 정보를 자유롭게 설정하세요.</p>
+        </section>
+
+        <section class="panel" style="max-width: 800px; margin: 0 auto 5rem; padding: 3rem;">
+            <div style="display: grid; gap: 2rem;">
+                <!-- 이름 설정 -->
+                <div class="form-group">
+                    <label class="detail-label" style="font-size: 1rem; margin-bottom: 0.8rem;">닉네임 (Name)</label>
+                    <input type="text" id="userNameInput" class="field" placeholder="닉네임을 입력하세요" value="LunaMaster">
+                </div>
+
+                <!-- 나이 설정 -->
+                <div class="form-group">
+                    <label class="detail-label" style="font-size: 1rem; margin-bottom: 0.8rem;">나이 (Age)</label>
+                    <input type="number" id="userAgeInput" class="field" placeholder="나이를 입력하세요" value="25">
+                </div>
+
+                <!-- 자기소개 -->
+                <div class="form-group">
+                    <div style="display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 0.8rem;">
+                        <label class="detail-label" style="font-size: 1rem; margin-bottom: 0;">자기소개 (Self-introduction)</label>
+                        <span id="charCount" class="muted" style="font-size: 0.85rem;">0 / 2,000</span>
+                    </div>
+                    <textarea id="userBioInput" class="field" style="min-height: 300px; line-height: 1.8;" maxlength="2000" placeholder="자신을 소개하는 글을 작성해 주세요. (최대 2,000자)">"새로운 세계를 창조하는 마스터 크리에이터입니다."</textarea>
+                </div>
+
+                <!-- 작업 버튼 -->
+                <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                    <button id="saveBtn" class="btn btn-primary" style="flex: 2; padding: 1.2rem;">설정 저장하기</button>
+                    <a href="mypage.html" class="btn ghost" style="flex: 1; padding: 1.2rem; text-decoration: none; text-align: center;">취소</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer shell">© <span id="year"></span> LunaLobby. Designed by Luna Team.</footer>
+    <script src="assets/site.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const nameInput = document.getElementById('userNameInput');
+            const ageInput = document.getElementById('userAgeInput');
+            const bioInput = document.getElementById('userBioInput');
+            const charCount = document.getElementById('charCount');
+            const saveBtn = document.getElementById('saveBtn');
+
+            // 1. 기존 데이터 로드 (localStorage)
+            const loadProfile = () => {
+                const savedData = JSON.parse(localStorage.getItem('userProfile') || '{}');
+                if (savedData.name) nameInput.value = savedData.name;
+                if (savedData.age) ageInput.value = savedData.age;
+                if (savedData.bio) {
+                    bioInput.value = savedData.bio;
+                    updateCharCount();
+                }
+            };
+
+            // 2. 글자 수 업데이트 함수
+            const updateCharCount = () => {
+                const length = bioInput.value.length;
+                charCount.textContent = `${length.toLocaleString()} / 2,000`;
+                if (length >= 2000) {
+                    charCount.style.color = 'var(--danger)';
+                } else {
+                    charCount.style.color = 'var(--muted)';
+                }
+            };
+
+            bioInput.addEventListener('input', updateCharCount);
+
+            // 3. 저장 로직
+            saveBtn.addEventListener('click', () => {
+                const profileData = {
+                    name: nameInput.value.trim(),
+                    age: ageInput.value,
+                    bio: bioInput.value.trim()
+                };
+
+                if (!profileData.name) {
+                    alert('닉네임을 입력해 주세요.');
+                    return;
+                }
+
+                localStorage.setItem('userProfile', JSON.stringify(profileData));
+                
+                // 성공 애니메이션 효과 (버튼 텍스트 변경)
+                const originalText = saveBtn.textContent;
+                saveBtn.textContent = '저장 완료! ✨';
+                saveBtn.style.background = 'var(--success)';
+                
+                setTimeout(() => {
+                    saveBtn.textContent = originalText;
+                    saveBtn.style.background = '';
+                    // 마이페이지로 이동
+                    window.location.href = 'mypage.html';
+                }, 1000);
+            });
+
+            loadProfile();
+            updateCharCount();
+        });
+    </script>
+</body>
+
+</html>

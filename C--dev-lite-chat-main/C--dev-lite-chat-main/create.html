@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>제작 대시보드 · LunaLobby Lite</title>
+    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Inter:wght@400;500;700&display=swap"
+        rel="stylesheet" />
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="shell">
+            <div class="topbar-content" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <a class="brand" href="index.html">LunaLobby <span style="color: var(--primary); margin-left: 4px;">Lite</span></a>
+                <nav class="menu">
+                    <a href="index.html">홈</a>
+                    <a href="notice.html">공지사항</a>
+                    <a href="ranking.html">랭킹</a>
+                    <a href="mypage.html">마이페이지</a>
+                    <a href="create.html" class="active">제작</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="page shell" style="padding-top: 4rem;">
+        <section class="hero" style="padding-bottom: 2rem; text-align: left;">
+            <div class="badge floating">Creator Engine</div>
+            <h1 style="font-size: 3rem; margin-top: 1rem;">캐릭터 커스텀 제작</h1>
+            <p class="muted">섹션별로 독립적인 설정을 관리하여 당신만의 캐릭터를 완성하세요.</p>
+        </section>
+
+        <div class="creator-container" style="display: grid; grid-template-columns: 300px 1fr; gap: 3rem; margin-top: 2rem;">
+            <aside class="creator-sidebar">
+                <div class="panel" style="padding: 1.5rem; background: rgba(16, 26, 69, 0.6); position: sticky; top: 120px;">
+                    <button class="sidebar-btn active" data-target="basic">기본 설정</button>
+                    <button class="sidebar-btn" data-target="lorebook">로어북 관리</button>
+                    <button class="sidebar-btn" data-target="images">인터널 이미지</button>
+                    <button class="sidebar-btn" data-target="advanced">고급 설정</button>
+                    <hr style="margin: 2rem 0; border: none; border-top: 1px solid var(--panel-border);">
+                    <button class="btn btn-primary w-full" id="saveCharacter" style="padding: 1rem;">최종 저장</button>
+                </div>
+            </aside>
+
+            <div class="creator-content">
+                <!-- 1. 기본 설정 페이지 -->
+                <section class="content-section active" id="basic">
+                    <div class="budget-card">
+                        <div class="budget-info">
+                            <div class="budget-title">✨ 가용 글자 수 예산</div>
+                            <div class="budget-value"><span id="remainingBudget">20,000</span> / 20,000</div>
+                        </div>
+                        <div class="budget-bar-bg"><div class="budget-bar-fill" id="budgetBar"></div></div>
+                        <p class="muted" style="font-size: 0.8rem;">옵션 선택 및 텍스트 입력에 따라 실시간으로 차감됩니다.</p>
+                    </div>
+
+                    <div class="panel">
+                        <h2 style="margin-bottom: 2rem; font-size: 2.2rem;">기본 설정</h2>
+                        <div class="option-group">
+                            <div class="option-card" data-cost="3000" id="optImage">
+                                <input type="checkbox" class="custom-checkbox" id="checkImage">
+                                <div class="option-info"><h5>이미지 사용함</h5><span>-3,000자</span></div>
+                            </div>
+                            <div class="option-card" data-cost="7000" id="optStory">
+                                <input type="checkbox" class="custom-checkbox" id="checkStory">
+                                <div class="option-info"><h5>스토리 로어북</h5><span>-7,000자</span></div>
+                            </div>
+                            <div class="option-card" data-cost="3000" id="optInfinite">
+                                <input type="checkbox" class="custom-checkbox" id="checkInfinite">
+                                <div class="option-info"><h5>캐릭터 로어북 무한</h5><span>-3,000자</span></div>
+                            </div>
+                        </div>
+
+                        <div style="display: grid; gap: 2rem;">
+                            <div class="group">
+                                <label class="muted" style="display: block; margin-bottom: 0.75rem; font-weight: 600;">캐릭터 이름</label>
+                                <input class="field budget-input" id="charName" value="루나 위치" style="font-size: 1.1rem;" />
+                            </div>
+                            <div class="group">
+                                <label class="muted" style="display: block; margin-bottom: 0.75rem; font-weight: 600;">한 줄 소개</label>
+                                <input class="field budget-input" id="charIntro" value="신비로운 달빛의 마법사" />
+                            </div>
+                            <div class="group">
+                                <label class="muted" style="display: block; margin-bottom: 0.75rem; font-weight: 600;">페르소나 정의</label>
+                                <textarea class="field budget-input" id="charPersona" rows="12" placeholder="캐릭터의 성격, 말투 등을 입력하세요."></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 2. 로어북 관리 페이지 -->
+                <section class="content-section" id="lorebook">
+                    <div class="panel">
+                        <div class="flex-between" style="margin-bottom: 1.5rem;">
+                            <h2 style="font-size: 2.2rem;">로어북 관리 <span class="badge" id="loreCount">0</span></h2>
+                            <div id="loreLimitBadge" class="badge badge-warning">200개 제한 모드</div>
+                        </div>
+
+                        <div class="sub-tabs">
+                            <button class="sub-tab-btn active" data-sub="basic">기본 로어북</button>
+                            <button class="sub-tab-btn" data-sub="story">스토리 로어북</button>
+                        </div>
+
+                        <div class="flex-between" style="margin-bottom: 1.5rem;">
+                            <h4 id="currentLoreTypeTitle">기본 로어북 목록</h4>
+                            <button class="btn btn-primary" id="addLoreBtn">✨ 신규 항목 추가</button>
+                        </div>
+
+                        <div class="management-toolbar">
+                            <input type="checkbox" id="selectAllLore" class="custom-checkbox">
+                            <span class="muted" style="font-size: 0.9rem; flex: 1; margin-left: 0.5rem;">전체 선택</span>
+                            <button class="btn-danger" id="deleteSelectedLore">선택 삭제</button>
+                            <button class="btn-ghost" id="deleteAllLore" style="color: var(--danger);">전체 삭제</button>
+                        </div>
+
+                        <input type="text" class="field" id="loreSearch" placeholder="키워드 검색..." style="margin-bottom: 1.5rem;" />
+
+                        <!-- 인라인 등록 패널 (새로 추가됨) -->
+                        <div id="loreAddPanel" class="add-lore-panel">
+                            <div class="panel-title">💎 신규 로어북 등록</div>
+                            <div class="panel-grid">
+                                <div class="group">
+                                    <label class="muted" style="font-size: 0.75rem; margin-bottom: 0.5rem; display: block;">활성 키워드</label>
+                                    <input type="text" id="newLoreKeyword" class="field" placeholder="예: 달빛 마법">
+                                </div>
+                                <div class="group">
+                                    <label class="muted" style="font-size: 0.75rem; margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                                        상세 제목 <span id="addTitleCount">0/20</span>
+                                    </label>
+                                    <input type="text" id="newLoreTitle" class="field" placeholder="최대 20자">
+                                </div>
+                            </div>
+                            <div class="group" style="margin-bottom: 1.5rem;">
+                                <label class="muted" style="font-size: 0.75rem; margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                                    설정 본문 <span id="addContentCount">0/650</span>
+                                </label>
+                                <textarea id="newLoreContent" class="field" rows="6" placeholder="세계관 설정을 자세히 입력하세요. (최대 650자)"></textarea>
+                            </div>
+                            <div class="group" style="margin-bottom: 2rem;">
+                                <label class="muted" style="font-size: 0.75rem; margin-bottom: 0.5rem; display: flex; justify-content: space-between;">
+                                    AI 프롬프트 (최대 5개, 쉼표 구분) <span id="addPromptCount">0/5</span>
+                                </label>
+                                <input type="text" id="newLorePrompts" class="field" placeholder="명령어1, 명령어2, ...">
+                            </div>
+                            <div class="flex-between">
+                                <button class="btn-ghost" id="cancelAddLore">취소하기</button>
+                                <button class="btn-primary" id="confirmAddLore">로어북 등록 완료</button>
+                            </div>
+                        </div>
+
+                        <div class="lorebook-list" id="loreItems"></div>
+                    </div>
+                </section>
+
+                <!-- 3. 인터널 이미지 페이지 -->
+                <section class="content-section" id="images">
+                    <div class="panel">
+                        <div class="flex-between" style="margin-bottom: 2rem;">
+                            <h2 style="font-size: 2.2rem;">인터널 이미지 <span class="badge" id="imgCount">0</span></h2>
+                            <button class="btn btn-primary" id="uploadImgBtn">+ 이미지 업로드</button>
+                        </div>
+                        <div class="image-grid" id="imageGrid"></div>
+                    </div>
+                </section>
+
+                <!-- 4. 고급 설정 페이지 -->
+                <section class="content-section" id="advanced">
+                    <div class="panel">
+                        <h2 style="margin-bottom: 2rem; font-size: 2.2rem;">고급 엔진 설정</h2>
+                        <div style="display: grid; gap: 2rem;">
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+                                <select class="field"><option>GPT-4o</option></select>
+                                <input class="field" type="number" step="0.1" value="0.8" />
+                            </div>
+                            <textarea class="field" rows="12" placeholder="시스템 명령어 입력"></textarea>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer shell" style="margin-top: 10rem; border-top: 1px solid var(--panel-border); padding: 4rem 0;">
+        <p>© <span id="year"></span> LunaLobby Lite.</p>
+    </footer>
+
+    <script src="assets/site.js" defer></script>
+    <script src="assets/create.js" defer></script>
+</body>
+
+</html>

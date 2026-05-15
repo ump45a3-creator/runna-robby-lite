@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>랭킹보드 · LunaLobby</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <style>
+        .rank-top {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+            align-items: flex-end;
+        }
+        .rank-card {
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            position: relative;
+        }
+        .rank-card.gold { border-color: var(--gold); background: linear-gradient(180deg, rgba(245, 158, 11, 0.1), transparent); }
+        .rank-number {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            opacity: 0.3;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="shell">
+            <div class="topbar-content" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <a class="brand" href="index.html">LunaLobby <span style="color: var(--primary); margin-left: 4px;">Lite</span></a>
+                <nav class="menu">
+                    <a href="index.html">홈</a>
+                    <a href="notice.html">공지사항</a>
+                    <a href="ranking.html" class="active">랭킹</a>
+                    <a href="mypage.html">마이페이지</a>
+                    <a href="payment.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem; background: var(--gold); border: none; margin-left: 1rem;">Pro 플랜</a>
+                    <a href="login.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem; margin-left: 0.5rem;">로그인</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="page shell">
+        <section class="hero" style="text-align: center; padding: 4rem 0;">
+            <div class="badge" style="margin-bottom: 1rem;">Hall of Fame</div>
+            <h1>인기 캐릭터 <span style="color: var(--gold);">실시간 랭킹</span></h1>
+            <p class="muted">가장 많은 사랑을 받은 최고의 캐릭터들을 확인하세요.</p>
+            <div class="nav-button-group" style="margin-top: 2rem; justify-content: center;">
+                <a href="index.html" class="btn btn-ghost">홈</a>
+                <a href="notice.html" class="btn btn-ghost">공지사항</a>
+                <a href="ranking.html" class="btn btn-primary">랭킹</a>
+                <a href="mypage.html" class="btn btn-ghost">마이페이지</a>
+            </div>
+        </section>
+
+        <!-- 랭킹 정보 삭제됨 -->
+        <section class="panel" style="text-align: center; padding: 5rem;">
+            <p class="muted" style="font-size: 1.2rem;">현재 표시할 랭킹 데이터가 없습니다.</p>
+        </section>
+    </main>
+
+    <footer class="footer shell">© <span id="year"></span> LunaLobby. Top Rank System.</footer>
+    <script src="assets/site.js" defer></script>
+</body>
+
+</html>

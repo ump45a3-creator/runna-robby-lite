@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>로그인 · LunaLobby</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Inter:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <style>
+        .auth-container {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 0;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 3rem 2.5rem;
+            animation: fadeIn 0.6s ease-out;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="shell" style="justify-content: center;">
+            <a class="brand" href="index.html">LunaLobby</a>
+        </div>
+    </header>
+
+    <main class="auth-container shell">
+        <div class="panel auth-card">
+            <div style="text-align: center; margin-bottom: 2.5rem;">
+                <div class="badge" style="margin-bottom: 1rem;">Welcome Back</div>
+                <h1 style="font-size: 2rem;">로그인</h1>
+            </div>
+
+            <form style="display: grid; gap: 1.2rem;">
+                <div class="group">
+                    <label class="muted" style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem;">아이디</label>
+                    <input type="text" class="field" placeholder="ID를 입력하세요">
+                </div>
+                <div class="group">
+                    <label class="muted" style="display: block; margin-bottom: 0.5rem; font-size: 0.9rem;">비밀번호</label>
+                    <input type="password" class="field" placeholder="••••••••">
+                </div>
+
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 0.5rem;">
+                    <label
+                        style="font-size: 0.85rem; color: var(--muted); cursor: pointer; display: flex; align-items: center; gap: 0.5rem;">
+                        <input type="checkbox" style="width: 16px; height: 16px;"> 아이디 저장
+                    </label>
+                    <a href="#" class="muted" style="font-size: 0.85rem; text-decoration: none;">비밀번호 찾기</a>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="margin-top: 1rem; padding: 1rem;">로비 입장하기</button>
+            </form>
+
+            <div
+                style="margin-top: 2rem; text-align: center; border-top: 1px solid var(--panel-border); padding-top: 2rem;">
+                <p class="muted" style="font-size: 0.9rem;">아직 계정이 없으신가요?</p>
+                <a href="signup.html"
+                    style="color: var(--primary); font-weight: 700; text-decoration: none; display: inline-block; margin-top: 0.5rem;">지금
+                    회원가입하기</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer shell">© <span id="year"></span> LunaLobby. Secure Access.</footer>
+    <script src="assets/site.js" defer></script>
+    <script>
+        document.querySelector('form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            // 시뮬레이션: 어떤 아이디/비번이든 로그인 성공 처리
+            localStorage.setItem('isLoggedIn', 'true');
+            alert('로그인 성공! 환영합니다.');
+            window.location.href = 'index.html';
+        });
+    </script>
+</body>
+
+</html>

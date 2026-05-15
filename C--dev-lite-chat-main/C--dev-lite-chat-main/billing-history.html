@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>전체 결제 내역 · LunaLobby</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Inter:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <style>
+        .history-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .history-table th, .history-table td {
+            padding: 1.2rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid var(--panel-border);
+        }
+
+        .history-table th {
+            font-size: 0.85rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .history-table tr:hover {
+            background: rgba(255, 255, 255, 0.02);
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="shell">
+            <div class="topbar-content" style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <a class="brand" href="index.html">LunaLobby <span style="color: var(--primary); margin-left: 4px;">Lite</span></a>
+                <nav class="menu">
+                    <a href="index.html">홈</a>
+                    <a href="notice.html">공지사항</a>
+                    <a href="ranking.html">랭킹</a>
+                    <a href="mypage.html">마이페이지</a>
+                    <a href="payment.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem; background: var(--gold); border: none; margin-left: 1rem;">Pro 플랜</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="page shell" style="max-width: 900px;">
+        <section class="hero" style="padding: 4rem 0 2rem; text-align: left;">
+            <a href="subscription.html" class="muted" style="text-decoration: none; font-size: 0.9rem; display: flex; align-items: center; gap: 0.5rem; margin-bottom: 1.5rem;">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+                구독 관리로 돌아가기
+            </a>
+            <h1 style="font-size: 2.8rem; margin-bottom: 1rem;">전체 결제 내역</h1>
+            <p class="muted">고객님의 모든 결제 및 환불 내역을 한눈에 확인하실 수 있습니다.</p>
+        </section>
+
+        <section class="panel" style="margin-bottom: 8rem; padding: 2rem;">
+            <table class="history-table">
+                <thead>
+                    <tr>
+                        <th>결제일</th>
+                        <th>항목</th>
+                        <th>금액</th>
+                        <th>상태</th>
+                        <th>증빙</th>
+                    </tr>
+                </thead>
+                <tbody id="fullHistoryBody">
+                    <!-- 결제 내역이 동적으로 렌더링됩니다 -->
+                </tbody>
+            </table>
+        </section>
+    </main>
+
+    <footer class="footer shell">© <span id="year"></span> LunaLobby. Billing History.</footer>
+    <script src="assets/site.js" defer></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const historyBody = document.getElementById('fullHistoryBody');
+            const payments = JSON.parse(localStorage.getItem('luna_payments') || '[]');
+
+            if (payments.length === 0) {
+                historyBody.innerHTML = `<tr><td colspan="5" style="text-align: center; padding: 4rem; color: var(--muted);">결제 내역이 존재하지 않습니다.</td></tr>`;
+            } else {
+                historyBody.innerHTML = payments.map(p => `
+                    <tr>
+                        <td>${p.date}</td>
+                        <td style="font-weight: 600;">${p.item}</td>
+                        <td>${p.amount}</td>
+                        <td><span class="badge badge-success" style="font-size: 0.75rem;">${p.status}</span></td>
+                        <td><button class="muted" style="background: none; border: none; cursor: pointer;" onclick="alert('영수증을 다운로드합니다.')">📥</button></td>
+                    </tr>
+                `).join('');
+            }
+
+            // Set current year
+            document.getElementById('year').textContent = new Date().getFullYear();
+        });
+    </script>
+</body>
+
+</html>

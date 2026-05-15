@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>캐릭터 채팅 · LunaLobby</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Inter:wght@400;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <style>
+        .chat-container {
+            display: grid;
+            grid-template-columns: 1fr 340px;
+            height: calc(100vh - var(--topbar-height) - 2rem);
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .chat-main {
+            display: flex;
+            flex-direction: column;
+            background: var(--panel);
+            border: 1px solid var(--panel-border);
+            border-radius: 24px;
+            overflow: hidden;
+            position: relative;
+        }
+        .chat-history {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            scroll-behavior: smooth;
+        }
+        .message {
+            max-width: 80%;
+            padding: 1rem 1.25rem;
+            border-radius: 18px;
+            line-height: 1.6;
+            font-size: 0.95rem;
+            position: relative;
+            animation: messageIn 0.3s ease-out;
+        }
+        @keyframes messageIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .message.bot {
+            align-self: flex-start;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--panel-border);
+            border-top-left-radius: 4px;
+        }
+        .message.user {
+            align-self: flex-end;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #fff;
+            border-top-right-radius: 4px;
+            box-shadow: 0 4px 15px rgba(99, 102, 241, 0.3);
+        }
+        .chat-input-area {
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-top: 1px solid var(--panel-border);
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+        .chat-sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .typing-indicator {
+            font-size: 0.8rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            display: none;
+        }
+        @media (max-width: 1024px) {
+            .chat-container { grid-template-columns: 1fr; }
+            .chat-sidebar { display: none; }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="shell">
+            <div style="display: flex; align-items: center; gap: 1.5rem; width: 100%;">
+                <a href="index.html" class="muted" style="text-decoration: none;">← 홈으로</a>
+                <div style="width: 1px; height: 20px; background: var(--panel-border);"></div>
+                <div style="display: flex; align-items: center; gap: 1rem; flex: 1;">
+                    <img id="charAvatar" src="assets/images/luna_witch.png" alt="Avatar" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--primary);">
+                    <div>
+                        <h2 id="charName" style="font-size: 1.1rem;">캐릭터 로딩 중...</h2>
+                        <span class="muted" style="font-size: 0.75rem;"><span class="status-dot" style="width: 6px; height: 6px; margin-right: 4px;"></span> Online</span>
+                    </div>
+                </div>
+                <button class="btn ghost" style="padding: 0.5rem 1rem; font-size: 0.8rem;">설정</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="page shell">
+        <div class="chat-container">
+            <!-- 메인 채팅창 -->
+            <div class="chat-main">
+                <div class="chat-history" id="chatHistory">
+                    <div class="message bot">
+                        안녕하세요! 당신과 대화하기를 기다리고 있었어요. 오늘 하루는 어떠셨나요?
+                    </div>
+                </div>
+                
+                <div id="typingArea" class="typing-indicator" style="padding: 0 1.5rem;">
+                    캐릭터가 메시지를 작성 중입니다...
+                </div>
+
+                <div class="chat-input-area">
+                    <button class="btn ghost" style="padding: 0.5rem; border-radius: 50%; width: 40px; height: 40px;">+</button>
+                    <textarea id="userInput" class="field" placeholder="메시지를 입력하세요... (Shift+Enter로 줄바꿈)" style="flex: 1; min-height: 50px; max-height: 150px; resize: none; padding-top: 12px;"></textarea>
+                    <button id="sendBtn" class="btn btn-primary" style="padding: 0.8rem 1.5rem;">전송</button>
+                </div>
+            </div>
+
+            <!-- 우측 사이드바: 캐릭터 정보 및 로어북 -->
+            <aside class="chat-sidebar">
+                <div class="panel">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">캐릭터 페르소나</h3>
+                    <p id="charPersona" class="muted" style="font-size: 0.9rem; line-height: 1.6;">
+                        캐릭터의 상세 설정 정보를 불러오고 있습니다...
+                    </p>
+                </div>
+                <div class="panel" style="flex: 1; overflow-y: auto;">
+                    <h3 style="font-size: 1.1rem; margin-bottom: 1rem;">활성화된 로어북</h3>
+                    <div id="activeLore" style="display: grid; gap: 1rem;">
+                        <!-- JS에서 동적으로 관련 설정 표시 -->
+                        <div class="card" style="padding: 1rem; background: rgba(0,0,0,0.2); font-size: 0.85rem;">
+                            <strong style="color: var(--primary);">아카데미 교칙</strong>
+                            <p class="muted" style="margin-top: 0.5rem;">통행 금지 시간 이후 외출은 엄격히 금지됩니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <footer class="footer shell">
+        © <span id="year"></span> LunaLobby. Private Cinematic Chat.
+    </footer>
+    <script src="assets/site.js" defer></script>
+    <script src="assets/chat.js" defer></script>
+</body>
+
+</html>

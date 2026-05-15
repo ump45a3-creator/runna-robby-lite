@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>시스템 소개 · LunaLobby</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800;900&family=Inter:wght@400;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="assets/site.css" />
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="shell">
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+                <a class="brand" href="index.html">LunaLobby</a>
+                <div style="display: flex; gap: 1.5rem; align-items: center;">
+                    <a href="index.html" class="muted" style="text-decoration: none; font-size: 0.95rem;">홈</a>
+                    <a href="index.html" class="btn btn-primary" style="padding: 0.5rem 1.2rem; font-size: 0.85rem;">홈으로
+                        가기</a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="page shell">
+        <section class="hero" style="padding: 6rem 0;">
+            <div class="badge" style="margin-bottom: 2rem;">Platform Philosophy</div>
+            <h1 style="margin-bottom: 2rem;">기술과 감성이 만나는<br><span style="color: var(--accent);">새로운 대화의 지평</span></h1>
+            <p style="font-size: 1.3rem; max-width: 800px; margin: 0 auto;" class="muted">
+                LunaLobby는 단순한 인공지능 채팅을 넘어, 당신의 상상력이 살아 숨 쉬는 세계를 구축하는 것을 목표로 합니다.
+            </p>
+        </section>
+
+        <section class="character-grid"
+            style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2.5rem;">
+            <article class="panel" style="padding: 3rem 2rem; border-color: var(--primary);">
+                <div style="font-size: 2.5rem; margin-bottom: 1.5rem;">🌌</div>
+                <h2 style="margin-bottom: 1rem;">Infinite Universe</h2>
+                <p class="muted">1,000개 이상의 로어북 항목을 통해 캐릭터는 단순한 답변을 넘어 자신의 세계관과 역사를 기억하고 반영합니다.</p>
+            </article>
+            <article class="panel" style="padding: 3rem 2rem; border-color: var(--accent);">
+                <div style="font-size: 2.5rem; margin-bottom: 1.5rem;">✨</div>
+                <h2 style="margin-bottom: 1rem;">Visual Emotion</h2>
+                <p class="muted">150장의 인터널 이미지를 통해 캐릭터의 감정과 상황 변화를 시각적으로 직접 확인하며 입체적인 대화를 즐길 수 있습니다.</p>
+            </article>
+            <article class="panel" style="padding: 3rem 2rem; border-color: var(--gold);">
+                <div style="font-size: 2.5rem; margin-bottom: 1.5rem;">🔒</div>
+                <h2 style="margin-bottom: 1rem;">Private & Secure</h2>
+                <p class="muted">당신과 캐릭터만의 소중한 대화 기록은 강력한 보안 시스템 아래 안전하게 보호되며 오직 당신만이 접근할 수 있습니다.</p>
+            </article>
+        </section>
+
+        <section style="margin-top: 8rem; text-align: center;">
+            <div class="panel" style="padding: 5rem 2rem;">
+                <h2 style="font-size: 2.5rem; margin-bottom: 2rem;">우리의 여정은 이제 시작입니다</h2>
+                <p class="muted" style="max-width: 700px; margin: 0 auto 3rem;">
+                    더 많은 캐릭터와 더 정교한 로직, 그리고 당신의 상상이 결합되어 매일 새로운 이야기가 탄생합니다.<br>
+                    지금 이 흥미진진한 모험에 동참하세요.
+                </p>
+                <a href="signup.html" class="btn btn-primary"
+                    style="padding: 1.2rem 4rem; border-radius: 99px; font-size: 1.1rem;">지금 무료로 시작하기</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer shell">© <span id="year"></span> LunaLobby. Innovation in Chat.</footer>
+    <script src="assets/site.js" defer></script>
+</body>
+
+</html>
